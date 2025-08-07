@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Waffle Count Mystery</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(45deg, #e4db7d, #d4cb6d);
+      color: #e63c3c;
+      text-align: center;
+      padding: 50px;
+      min-height: 100vh;
+      position: relative;
+    }
+    .main-img {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .main-img:hover {
+      transform: scale(1.05);
+    }
+    .invisible-zone {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: crosshair;
+      z-index: 999;
+    }
+    .decoy1 { top: 100px; left: 200px; width: 80px; height: 80px; }
+    .decoy2 { top: 400px; right: 150px; width: 70px; height: 70px; }
+    .decoy3 { bottom: 200px; left: 100px; width: 90px; height: 90px; }
+    .target { top: 285px; left: 485px; width: 45px; height: 45px; }
+    
+    h1 {
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      margin-bottom: 30px;
+    }
+    
+    .hint-text {
+      font-size: 14px;
+      color: #666;
+      margin-top: 20px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>search nutella for eleven to apply in eggosssssss???</h1>
+  <img src="https://i.imgflip.com/2fc1yt.jpg" alt="Morning Delicacy" class="main-img" height="400px" width="800px" />
+  
+  <div class="invisible-zone decoy1" onclick="alert('Noo Nutella! Keep searching...')"></div>
+  <div class="invisible-zone decoy2" onclick="alert('Wrong Door! Try again...')"></div>
+  <div class="invisible-zone decoy3" onclick="alert('Nope! Look elsewhere...')"></div>
+  <div class="invisible-zone target" onclick="showFlag()"></div>
+  
+  <p class="hint-text">do we need nutella in the base?</p>
+  
+  <script>
+    // Flag content (base64 encoded)
+    const flagContent = btoa(`
+      <h1>Congratulations!</h1>
+      <p>Mom, your Nutella-locating skills are unmatched.........</p>
+      <p>Here's your flag:</p>
+      <h2>InnovCTF{NZXV6ZJVMM2HAM27MZZG63K7NA2HO2ZRNY2Q====}</h2>
+    `);
+    
+    function showFlag() {
+      document.body.innerHTML = `
+        <style>
+          body { background: black; color: lime; font-family: monospace; text-align: center; padding-top: 100px; }
+        </style>
+        ${atob(flagContent)}
+      `;
+    }
+    
+    // Anti-detection measures
+    setTimeout(() => {
+      document.querySelectorAll('.invisible-zone').forEach(el => {
+        el.style.opacity = '0';
+      });
+    }, 100);
+    
+    // Randomize positions slightly on load
+    window.addEventListener('load', () => {
+      const target = document.querySelector('.target');
+      const randomX = Math.floor(Math.random() * 20) - 10;
+      const randomY = Math.floor(Math.random() * 20) - 10;
+      target.style.left = (485 + randomX) + 'px';
+      target.style.top = (285 + randomY) + 'px';
+    });
+  </script>
+</body>
+</html>
